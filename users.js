@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const s = require('../controllers/socialController');
+const { protect, optionalAuth } = require('../middleware/auth');
+r.get('/:id/channel', optionalAuth, s.channel);
+r.use(protect);
+r.get('/me/feed', s.feed);
+r.get('/me/watch-later', s.myWatchLater);
+r.get('/me/playlists', s.playlists);
+r.post('/me/playlists', s.createPlaylist);
+r.post('/me/playlists/:id/videos/:videoId', s.addToPlaylist);
+r.post('/:id/subscribe', s.subscribe);
+module.exports = r;
